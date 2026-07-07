@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useLoginMutation, useRegistrationMutation } from './auth.api';
-import { setUser } from './auth.slice';
+import { useLoginMutation, useRegistrationMutation } from '@shared/api/auth/auth.api';
+import { setUser } from '@/shared/store/slices/auth';
 import { useToast } from '@/shared/ui/toast-context';
 import { useAppDispatch } from '@/shared/hooks/hooks';
-import type { AuthRequest } from './auth.model';
+import type { AuthRequest } from '../../shared/api/auth/auth.model';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/shared/ui/dialog';
 import FormInput from '@/shared/components/FormInput';

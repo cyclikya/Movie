@@ -21,7 +21,11 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
 
-    "paths": { "@/*": ["./src/*"] }
+    "paths": {
+        "@/*": ["./src/*"],
+        "@shared/*": ["./src/shared/*"],
+        "@common/*": ["./src/features/@common/*"]
+    }  
   },
   "include": ["src"]
 }

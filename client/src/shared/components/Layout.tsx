@@ -9,7 +9,7 @@ function Layout() {
     const [authOpen, setAuthOpen] = useState(false);
 
     return (
-        <div className="min-h-screen bg-bg text-white">
+        <div className="min-h-screen bg-background text-white">
             <Header onLoginClick={() => setAuthOpen(true)} />
             <main className="mx-auto max-w-7xl px-6 py-5">
                 <Outlet context={{ openAuth: () => setAuthOpen(true) } satisfies LayoutContext} />
