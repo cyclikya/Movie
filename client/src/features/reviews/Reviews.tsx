@@ -1,33 +1,11 @@
 import { useState } from 'react';
-import { useGetReviewsQuery, useAddReviewMutation } from './reviews.api';
-import { useGetFriendsQuery } from '@/features/friends/friends.api';
+import { useGetReviewsQuery, useAddReviewMutation } from '@shared/api/reviews/reviews.api';
+import { useGetFriendsQuery } from '@shared/api/friends/friends.api';
 import { useAuthUser } from '@/features/auth/auth.hooks';
 import { useToast } from '@/shared/ui/toast-context';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
-import type { Review } from './reviews.model';
-import { getAvatarColor } from '@/shared/lib/avatar-color';
-import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
-
-function ReviewCard({ review }: { review: Review }) {
-    return (
-        <div className="rounded-xl border border-white/5 bg-panel p-4">
-            <div className="flex items-center gap-3">
-                <Avatar className="h-8 w-8">
-                    <AvatarFallback
-                        style={{ backgroundColor: getAvatarColor(review.userId) }}
-                        className="text-xs text-white"
-                    >
-                        {review.email?.[0]?.toUpperCase() ?? '?'}
-                    </AvatarFallback>
-                </Avatar>
-                <span className="flex-1 truncate text-sm text-white">{review.email}</span>
-                <span className="text-xs text-amber-300">★ {review.rating}</span>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-gray-300">{review.text}</p>
-        </div>
-    );
-}
+import ReviewCard from './ReviewCard';
 
 function Reviews({ kinopoiskId }: { kinopoiskId: number }) {
     const user = useAuthUser();
@@ -40,9 +18,9 @@ function Reviews({ kinopoiskId }: { kinopoiskId: number }) {
     const [rating, setRating] = useState('8');
     const [text, setText] = useState('');
 
-    const friendIds = new Set(friends.map((f) => f.id));
-    const friendReviews = reviews.filter((r) => friendIds.has(r.userId));
-    const otherReviews = reviews.filter((r) => !friendIds.has(r.userId));
+    const friendIds = new Set(friends.map((item) => item.id));
+    const friendReviews = reviews.filter((item) => friendIds.has(item.userId));
+    const otherReviews = reviews.filter((item) => !friendIds.has(item.userId));
 
     const submit = async () => {
         try {
@@ -60,7 +38,7 @@ function Reviews({ kinopoiskId }: { kinopoiskId: number }) {
             <h2 className="mb-3 text-base font-medium text-white">Отзывы</h2>
 
             {user && (
-                <div className="mb-5 rounded-xl border border-white/5 bg-panel p-4">
+                <div className="mb-5 rounded-xl border border-white/5 bg-card p-4">
                     <div className="flex items-center gap-3">
                         <Input
                             type="number"
@@ -76,7 +54,7 @@ function Reviews({ kinopoiskId }: { kinopoiskId: number }) {
                         value={text}
                         onChange={(e) => setText(e.target.value)}
                         placeholder="Ваш отзыв…"
-                        className="mt-3 h-20 w-full resize-none rounded-lg bg-elevated px-3 py-2 text-sm text-gray-200 placeholder-gray-500 outline-none"
+                        className="mt-3 h-20 w-full resize-none rounded-lg bg-secondary px-3 py-2 text-sm text-gray-200 placeholder-gray-500 outline-none"
                     />
                     <Button onClick={submit} disabled={isLoading || !text.trim()} className="mt-3">
                         Опубликовать
@@ -88,9 +66,9 @@ function Reviews({ kinopoiskId }: { kinopoiskId: number }) {
 
             {friendReviews.length > 0 && (
                 <>
-                    <div className="mb-2 text-xs text-brand">Друзья</div>
+                    <div className="mb-2 text-xs text-primary">Друзья</div>
                     <div className="flex flex-col gap-3">
-                        {friendReviews.map((r) => <ReviewCard key={r.id} review={r} />)}
+                        {friendReviews.map((item) => <ReviewCard key={item.id} review={item} />)}
                     </div>
                 </>
             )}
@@ -99,7 +77,7 @@ function Reviews({ kinopoiskId }: { kinopoiskId: number }) {
                 <>
                     {friendReviews.length > 0 && <div className="mt-4 mb-2 text-xs text-gray-500">Остальные</div>}
                     <div className="flex flex-col gap-3">
-                        {otherReviews.map((r) => <ReviewCard key={r.id} review={r} />)}
+                        {otherReviews.map((item) => <ReviewCard key={item.id} review={item} />)}
                     </div>
                 </>
             )}
