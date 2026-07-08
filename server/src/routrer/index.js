@@ -4,17 +4,16 @@ const authMiddleware = require('../middlewares/auth-middleware.js');
 const movieController = require('../controllers/movie-controller.js');
 const userMovieController = require('../controllers/user-movie-controller.js');
 const reviewController = require('../controllers/review-controller.js');
-const friendController = require('../controllers/friend-controller.js');
+const followController = require('../controllers/follow-controller.js');
+const optionalAuth = require('../middlewares/optional-auth-middleware.js');
 
 const router = new Router();
 
-// User routes
+// Auth routes
 router.post('/registration', userController.registration);
 router.post('/login', userController.login);
 router.post('/logout', userController.logout);
 router.get('/refresh', userController.refresh);
-router.get('/users', authMiddleware, userController.getUsers);
-router.get('/users/search', authMiddleware, userController.searchUsers);
 
 // Movie routes
 router.get('/movies/popular', movieController.getPopular);
@@ -42,15 +41,20 @@ router.get('/reviews/:kinopoiskId', reviewController.getByMovie);
 router.post('/reviews', authMiddleware, reviewController.add);
 router.delete('/reviews/:kinopoiskId', authMiddleware, reviewController.remove);
 
-// Friend routes
-router.get('/friends', authMiddleware, friendController.getFriends);
-router.get('/friends/subscribers', authMiddleware, friendController.getSubscribers);
-router.get('/friends/subscriptions', authMiddleware, friendController.getSubscriptions);
-router.post('/friends/subscribe/:userId', authMiddleware, friendController.subscribe);
-router.delete('/friends/subscribe/:userId', authMiddleware, friendController.unsubscribe);
-router.post('/friends/accept/:userId', authMiddleware, friendController.accept);
-router.post('/friends/reject/:userId', authMiddleware, friendController.reject);
-router.delete('/friends/remove/:userId', authMiddleware, friendController.removeFriend);
+// Users / follow
+router.get('/users/search', optionalAuth, userController.searchUsers);
+router.get('/users/popular', optionalAuth, followController.getPopular);
+router.get('/users/:id', optionalAuth, userController.getProfile);
+router.patch('/me', authMiddleware, userController.updateMe);
+router.post('/follow/:id', authMiddleware, followController.follow);
+router.delete('/follow/:id', authMiddleware, followController.unfollow);
+router.post('/requests/:id/approve', authMiddleware, followController.approve);
+router.post('/requests/:id/reject', authMiddleware, followController.reject);
+router.delete('/followers/:id', authMiddleware, followController.removeFollower);
+router.get('/followers', authMiddleware, followController.getFollowers);
+router.get('/following', authMiddleware, followController.getFollowing);
+router.get('/requests', authMiddleware, followController.getRequests);
+router.get('/friends', authMiddleware, followController.getFollowing);
 
 // User stats route
 router.get('/profile/stats', authMiddleware, userController.getStats);

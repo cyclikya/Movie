@@ -11,10 +11,10 @@ function ReviewCard({ review }: { review: Review }) {
                         style={{ backgroundColor: getAvatarColor(review.userId) }}
                         className="text-xs text-white"
                     >
-                        {review.email?.[0]?.toUpperCase() ?? '?'}
+                        {review.login?.[0]?.toUpperCase() ?? '?'}
                     </AvatarFallback>
                 </Avatar>
-                <span className="flex-1 truncate text-sm text-white">{review.email}</span>
+                <span className="flex-1 truncate text-sm text-white">{review.login}</span>
                 <span className="text-xs text-amber-300">★ {review.rating}</span>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-gray-300">{review.text}</p>

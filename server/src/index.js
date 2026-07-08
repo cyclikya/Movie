@@ -16,7 +16,7 @@ app.use('/api', router)
 const start = async () => {
     try {
         await sequelize.authenticate()
-        await sequelize.sync()
+        await sequelize.sync(/*{ alter: true }*/)
         
         console.log('DB connected')
         app.listen(PORT, () => console.log('Server running'))

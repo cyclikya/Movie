@@ -37,14 +37,14 @@ class ReviewService {
         });
         const users = await UserModel.findAll({
             where: { id: reviews.map((r) => r.userId) },
-            attributes: ['id', 'email'],
+            attributes: ['id', 'login'],
         });
         return reviews.map((r) => {
             const u = users.find((user) => user.id === r.userId);
             return {
                 id: r.id,
                 userId: r.userId,
-                email: u ? u.email : null,
+                login: u ? u.login : null,
                 rating: r.rating,
                 text: r.text,
             };

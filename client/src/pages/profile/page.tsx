@@ -1,11 +1,10 @@
-import Profile from '@/features/profile/Profile';
+import UserProfile from '@/features/users/userProfile/UserProfile';
 import { Button } from '@/shared/ui/button';
 import { useProfilePage } from './page.hook';
 
 function ProfilePage() {
     const { user, isGuest, openAuth } = useProfilePage();
 
-    // гость — дальше грузить списки нет смысла
     if (isGuest || !user) {
         return (
             <div className="mx-auto mt-10 flex max-w-md flex-col items-center gap-4 rounded-2xl bg-card p-10 text-center">
@@ -18,7 +17,7 @@ function ProfilePage() {
         );
     }
 
-    return <Profile user={user} />;
+    return <UserProfile id={user.id} />;
 }
 
 export default ProfilePage;

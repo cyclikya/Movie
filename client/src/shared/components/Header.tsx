@@ -18,7 +18,7 @@ type HeaderProps = {
 const NAV_LINKS = [
     { label: 'Главная', path: AppRoutes.root },
     { label: 'Поиск', path: AppRoutes.movies },
-    { label: 'Друзья', path: AppRoutes.friends },
+    { label: 'Люди', path: AppRoutes.users },
     { label: 'Комнаты', path: AppRoutes.rooms },
 ];
 
@@ -66,7 +66,7 @@ function Header({ onLoginClick }: HeaderProps) {
                                     style={{ backgroundColor: getAvatarColor(user.id) }}
                                     className="text-white"
                                 >
-                                    {user.email?.[0]?.toUpperCase()}
+                                    {user.login?.[0]?.toUpperCase()}
                                 </AvatarFallback>
                             </Avatar>
                         </Link>

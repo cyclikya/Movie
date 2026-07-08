@@ -1,6 +1,7 @@
 export type User = {
     id: number;
-    email: string;
+    login: string;
+    email?: string;
 };
 
 export type AuthResponse = {
@@ -9,7 +10,13 @@ export type AuthResponse = {
     user: User;
 };
 
-export type AuthRequest = {
+export type LoginRequest = {
+    identifier: string;
+    password: string;
+};
+
+export type RegisterRequest = {
+    login: string;
     email: string;
     password: string;
 };

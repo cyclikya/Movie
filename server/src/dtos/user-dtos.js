@@ -1,8 +1,10 @@
 module.exports = class UserDto {
-    email;
     id;
+    login;
+    email;
     constructor(model) {
-        this.email = model.email;
         this.id = model.id;
+        this.login = model.login;
+        this.email = model.email;
     }
-} 
+};
