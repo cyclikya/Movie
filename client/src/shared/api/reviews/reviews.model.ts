@@ -1,7 +1,7 @@
 export type Review = {
     id: number;
     userId: number;
-    email: string | null;
+    login: string | null;
     rating: number;
     text: string;
 };

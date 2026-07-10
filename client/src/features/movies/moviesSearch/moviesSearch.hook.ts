@@ -16,11 +16,11 @@ export function useMovieSearch() {
     const isDiscoverMode = activeCount > 0;
     const isKeywordMode = !isDiscoverMode && hasKeyword;
 
-    const { data: discovered = [], isFetching: discovering } = useDiscoverQuery(
+    const { data: discovered = [], isFetching: isDiscovering } = useDiscoverQuery(
         { ...filters, keyword: hasKeyword ? searchQuery : undefined, order: sort },
         { skip: !isDiscoverMode },
     );
-    const { data: found = [], isFetching: searching } = useSearchMoviesQuery(searchQuery, {
+    const { data: found = [], isFetching: isSearching } = useSearchMoviesQuery(searchQuery, {
         skip: !isKeywordMode,
     });
 
@@ -35,7 +35,7 @@ export function useMovieSearch() {
         resetFilters: () => setFilters(EMPTY_FILTERS),
         showResults: isDiscoverMode || isKeywordMode,
         results: isDiscoverMode ? discovered : found,
-        isFetching: isDiscoverMode ? discovering : searching,
+        isFetching: isDiscoverMode ? isDiscovering : isSearching,
         yearMin: YEAR_MIN,
         yearMax: YEAR_MAX,
     };

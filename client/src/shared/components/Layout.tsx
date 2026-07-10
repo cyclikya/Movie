@@ -6,15 +6,15 @@ import AuthModal from '@/features/auth/AuthModal';
 export type LayoutContext = { openAuth: () => void };
 
 function Layout() {
-    const [authOpen, setAuthOpen] = useState(false);
+    const [isAuthOpen, setIsAuthOpen] = useState(false);
 
     return (
         <div className="min-h-screen bg-background text-white">
-            <Header onLoginClick={() => setAuthOpen(true)} />
+            <Header onLoginClick={() => setIsAuthOpen(true)} />
             <main className="mx-auto max-w-7xl px-6 py-5">
-                <Outlet context={{ openAuth: () => setAuthOpen(true) } satisfies LayoutContext} />
+                <Outlet context={{ openAuth: () => setIsAuthOpen(true) } satisfies LayoutContext} />
             </main>
-            <AuthModal open={authOpen} onOpenChange={setAuthOpen} />
+            <AuthModal open={isAuthOpen} onOpenChange={setIsAuthOpen} />
         </div>
     );
 }

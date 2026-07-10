@@ -4,35 +4,34 @@ import { useLoginMutation, useRegistrationMutation } from '@shared/api/auth/auth
 import { setUser } from '@/shared/store/slices/auth';
 import { useToast } from '@/shared/ui/toast-context';
 import { useAppDispatch } from '@/shared/hooks/hooks';
-import type { AuthRequest } from '../../shared/api/auth/auth.model';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/shared/ui/dialog';
 import FormInput from '@/shared/components/FormInput';
-
-type AuthModalProps = {
-    open: boolean;
-    onOpenChange: (open: boolean) => void;
-};
+import { baseApi } from '@/shared/api/baseApi';
+import type { AuthForm, AuthModalProps } from './AuthModal.model';   
 
 function AuthModal({ open, onOpenChange }: AuthModalProps) {
     const [mode, setMode] = useState<'login' | 'register'>('login');
-    const { control, handleSubmit } = useForm<AuthRequest>();
-    const [login, { isLoading: loginLoading }] = useLoginMutation();
-    const [registration, { isLoading: regLoading }] = useRegistrationMutation();
+    const { control, handleSubmit } = useForm<AuthForm>();
+    const [login, { isLoading: isLoginLoading }] = useLoginMutation();
+    const [registration, { isLoading: isRegLoading }] = useRegistrationMutation();
     const { success, error } = useToast();
     const dispatch = useAppDispatch();
 
     const showLogin = () => setMode('login');
     const showRegister = () => setMode('register');
 
-    const isLoading = loginLoading || regLoading;
+    const isLoading = isLoginLoading || isRegLoading;
 
-    const onSubmit = async (data: AuthRequest) => {
+    const onSubmit = async (data: AuthForm) => {
         try {
-            const action = mode === 'login' ? login : registration;
-            const result = await action(data).unwrap();
+            const result =
+                mode === 'login'
+                    ? await login({ identifier: data.identifier, password: data.password }).unwrap()
+                    : await registration({ login: data.login, email: data.email, password: data.password }).unwrap();
             localStorage.setItem('token', result.accessToken);
             dispatch(setUser(result.user));
+            dispatch(baseApi.util.resetApiState());
             success(mode === 'login' ? 'Вы вошли в аккаунт' : 'Регистрация прошла успешно');
             onOpenChange(false);
         } catch (e) {
@@ -64,8 +63,15 @@ function AuthModal({ open, onOpenChange }: AuthModalProps) {
                 </div>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">
-                        <FormInput name="email" control={control} placeholder="email" />
-                        <FormInput name="password" control={control} type="password" placeholder="пароль" />
+                    {mode === 'login' ? (
+                        <FormInput name="identifier" control={control} placeholder="логин или почта" />
+                    ) : (
+                        <>
+                            <FormInput name="login" control={control} placeholder="логин" />
+                            <FormInput name="email" control={control} placeholder="email" />
+                        </>
+                    )}
+                    <FormInput name="password" control={control} type="password" placeholder="пароль" />
                     <Button type="submit" disabled={isLoading}>
                         {isLoading ? 'Подождите…' : mode === 'login' ? 'Войти' : 'Зарегистрироваться'}
                     </Button>

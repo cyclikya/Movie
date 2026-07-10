@@ -17,9 +17,9 @@ function ActorPhoto({
     photo: string;
     className?: string;
 }) {
-    const [noPhoto, setNoPhoto] = useState(false);
+    const [isPhotoMissing, setIsPhotoMissing] = useState(false);
 
-    if (noPhoto) {
+    if (isPhotoMissing) {
         return (
             <div className={cn('flex items-center justify-center font-medium text-white', className, 'bg-gray-900')}>
                 {name[0]?.toUpperCase() ?? '?'}
@@ -35,10 +35,10 @@ function ActorPhoto({
             onLoad={(e) => {
                 const img = e.currentTarget;
                 if (img.naturalWidth === PLACEHOLDER_W && img.naturalHeight === PLACEHOLDER_H) {
-                    setNoPhoto(true);
+                    setIsPhotoMissing(true);
                 }
             }}
-            onError={() => setNoPhoto(true)}
+            onError={() => setIsPhotoMissing(true)}
         />
     );
 }
