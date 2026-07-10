@@ -8,31 +8,20 @@ import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/shared/ui/dialog';
 import FormInput from '@/shared/components/FormInput';
 import { baseApi } from '@/shared/api/baseApi';
-
-type AuthModalProps = {
-    open: boolean;
-    onOpenChange: (open: boolean) => void;
-};
-
-type AuthForm = {
-    login: string;
-    email: string;
-    identifier: string;
-    password: string;
-};
+import type { AuthForm, AuthModalProps } from './AuthModal.model';   
 
 function AuthModal({ open, onOpenChange }: AuthModalProps) {
     const [mode, setMode] = useState<'login' | 'register'>('login');
     const { control, handleSubmit } = useForm<AuthForm>();
-    const [login, { isLoading: loginLoading }] = useLoginMutation();
-    const [registration, { isLoading: regLoading }] = useRegistrationMutation();
+    const [login, { isLoading: isLoginLoading }] = useLoginMutation();
+    const [registration, { isLoading: isRegLoading }] = useRegistrationMutation();
     const { success, error } = useToast();
     const dispatch = useAppDispatch();
 
     const showLogin = () => setMode('login');
     const showRegister = () => setMode('register');
 
-    const isLoading = loginLoading || regLoading;
+    const isLoading = isLoginLoading || isRegLoading;
 
     const onSubmit = async (data: AuthForm) => {
         try {

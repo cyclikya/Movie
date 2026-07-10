@@ -5,10 +5,10 @@ import { MONTHS } from './home.helper';
 export function useHome() {
     const user = useAppSelector((state) => state.auth.user);
 
-    const { data: popular, isLoading: popularLoading } = useGetPopularQuery();
+    const { data: popular, isLoading: isPopularLoading } = useGetPopularQuery();
 
     const now = new Date();
-    const { data: premieres, isLoading: premieresLoading } = useGetPremieresQuery({
+    const { data: premieres, isLoading: isPremieresLoading } = useGetPremieresQuery({
         year: now.getFullYear(),
         month: MONTHS[now.getMonth()],
     });
@@ -20,8 +20,8 @@ export function useHome() {
         user,
         heroMovie,
         restPopular,
-        popularLoading,
+        isPopularLoading,
         premieres,
-        premieresLoading,
+        isPremieresLoading,
     };
 }

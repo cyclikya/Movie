@@ -6,9 +6,9 @@ type PosterProps = {
 };
 
 function Poster({ src, title }: PosterProps) {
-    const [broken, setBroken] = useState(!src || src.includes('no-poster'));
+    const [isBroken, setIsBroken] = useState(!src || src.includes('no-poster'));
 
-    if (broken) {
+    if (isBroken) {
         return (
             <div className="flex h-[340px] w-[225px] flex-none items-center justify-center rounded-xl bg-secondary text-5xl font-medium text-gray-500">
                 {title[0]?.toUpperCase() ?? '?'}
@@ -20,7 +20,7 @@ function Poster({ src, title }: PosterProps) {
         <img
             src={src}
             alt={title}
-            onError={() => setBroken(true)}
+            onError={() => setIsBroken(true)}
             className="h-[340px] w-[225px] flex-none rounded-xl object-cover"
         />
     );

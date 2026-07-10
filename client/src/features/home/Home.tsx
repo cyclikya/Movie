@@ -4,13 +4,13 @@ import RegisterCta from '@common/auth/RegisterCta';
 import { useHome } from './home.hook';
 
 function Home() {
-    const { user, heroMovie, restPopular, popularLoading, premieres, premieresLoading } = useHome();
+    const { user, heroMovie, restPopular, isPopularLoading, premieres, isPremieresLoading } = useHome();
 
     return (
         <div>
             <Hero movie={heroMovie} />
-            <MovieRow title="Популярное" movies={restPopular} isLoading={popularLoading} />
-            <MovieRow title="Новинки" movies={premieres} isLoading={premieresLoading} />
+            <MovieRow title="Популярное" movies={restPopular} isLoading={isPopularLoading} />
+            <MovieRow title="Новинки" movies={premieres} isLoading={isPremieresLoading} />
             {user ? (
                 <MovieRow title="Рекомендации для тебя" />
             ) : (
