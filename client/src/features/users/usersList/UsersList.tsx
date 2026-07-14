@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Virtuoso } from 'react-virtuoso';
 import UserCard from '../userCard/UserCard';
 import type { UserListItem } from '@shared/api/users/users.model';
 
@@ -14,11 +15,15 @@ function UsersList<T extends UserListItem>({ users, emptyText = 'Пусто', re
     }
 
     return (
-        <div className="flex flex-col gap-2">
-            {users.map((user) => (
-                <UserCard key={user.id} user={user} action={renderAction?.(user)} />
-            ))}
-        </div>
+        <Virtuoso
+            useWindowScroll
+            data={users}
+            itemContent={(_index, user) => (
+                <div className="pb-2">
+                    <UserCard user={user} action={renderAction?.(user)} />
+                </div>
+            )}
+        />
     );
 }
 

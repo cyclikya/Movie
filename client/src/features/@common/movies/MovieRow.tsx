@@ -15,7 +15,12 @@ function MovieRow({ title, movies = [], isLoading = false }: MovieRowProps) {
                 ? Array.from({ length: 7 }).map((_, i) => (
                       <div key={i} className="h-72 w-48 flex-none animate-pulse rounded-lg bg-secondary" />
                   ))
-                : movies.map((movie) => <MovieCard key={movie.id} movie={movie} />)}
+                : movies.map((movie) => (
+                      <div key={movie.id} className="w-48 flex-none">
+                          <MovieCard movie={movie} />
+                      </div>
+                  ))
+            }
         </ScrollRow>
     );
 }

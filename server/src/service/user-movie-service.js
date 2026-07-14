@@ -14,11 +14,17 @@ class UserMovieService {
             existing.status = status;
             return existing.save();
         }
-        return UserMovie.create({ userId, kinopoiskId, status });
-    }
-
-    async removeFromList(userId, kinopoiskId) {
-        return UserMovie.destroy({ where: { userId, kinopoiskId } });
+        // новый фильм — тянем данные ОДИН раз и сохраняем
+        const details = await movieService.getById(kinopoiskId).catch(() => null);
+        return UserMovie.create({
+            userId,
+            kinopoiskId,
+            status,
+            title: details?.title ?? '',
+            poster: details?.poster ?? '',
+            year: details?.year ?? 0,
+            rating: details?.ratingKp ?? 0,
+        });
     }
 
     async getMyList(userId, status) {
@@ -37,24 +43,26 @@ class UserMovieService {
     }
     
     async getMyListFull(userId, status) {
-        const list = await this.getMyList(userId, status);
-        const movies = await Promise.all(
-            list.map(async (item) => {
-                const details = await movieService.getById(item.kinopoiskId).catch(() => null);
-                if (!details) return null;
+        const where = { userId };
+        if (status) where.status = status;
+        const items = await UserMovie.findAll({ where });
+        const reviews = await Review.findAll({ where: { userId } });
+
+        return items
+            .filter((item) => item.title) // ещё не заполненные не показываем
+            .map((item) => {
+                const review = reviews.find((r) => r.kinopoiskId === item.kinopoiskId);
                 return {
-                    id: details.id,
-                    title: details.title,
-                    year: details.year,
-                    rating: details.ratingKp,
-                    poster: details.poster,
-                    cover: details.cover,
+                    id: item.kinopoiskId,
+                    title: item.title,
+                    poster: item.poster,
+                    year: item.year,
+                    rating: item.rating,
+                    cover: '',
                     status: item.status,
-                    userRating: item.rating,
+                    userRating: review ? review.rating : null,
                 };
-            }),
-        );
-        return movies.filter(Boolean);
+            });
     }
 }
 

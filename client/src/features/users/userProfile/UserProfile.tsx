@@ -1,10 +1,10 @@
 import { Tabs } from '@base-ui/react/tabs';
 import { getAvatarColor } from '@/shared/lib/avatar-color';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
-import MovieCard from '@common/movies/MovieCard';
 import Stat from './Stat';
 import FollowButton from '../FollowButton';
 import { useUserProfile } from './userProfile.hook';
+import MovieGrid from '@common/movies/MovieGrid';
 
 type UserProfileProps = {
     id: number;
@@ -63,11 +63,7 @@ function UserProfile({ id }: UserProfileProps) {
                             {section.items.length === 0 ? (
                                 <p className="text-sm text-gray-500">Пусто</p>
                             ) : (
-                                <div className="flex flex-wrap gap-3">
-                                    {section.items.map((item) => (
-                                        <MovieCard key={item.id} movie={item} showRibbon={false} />
-                                    ))}
-                                </div>
+                                <MovieGrid movies={section.items} showRibbon={false} />
                             )}
                         </Tabs.Panel>
                     ))}
