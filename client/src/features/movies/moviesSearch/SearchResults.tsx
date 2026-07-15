@@ -1,4 +1,4 @@
-import MovieCard from '@common/movies/MovieCard';
+import MovieGrid from '@common/movies/MovieGrid';
 import type { Movie } from '@/shared/api/movies/movies.model';
 
 type SearchResultsProps = {
@@ -25,11 +25,7 @@ function SearchResults({ results, isFetching }: SearchResultsProps) {
             ) : results.length === 0 ? (
                 <p className="text-sm text-gray-500">Ничего не найдено.</p>
             ) : (
-                <div className="flex flex-wrap gap-3">
-                    {results.map((item) => (
-                        <MovieCard key={item.id} movie={item} />
-                    ))}
-                </div>
+                <MovieGrid movies={results} />
             )}
         </section>
     );
